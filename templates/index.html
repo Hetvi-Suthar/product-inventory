@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Product Inventory</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+  
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f4f6f8;
+      padding: 30px;
+      color: #333;
+    }
+  
+    h1 {
+      color: #2c3e50;
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+  
+    .add-btn {
+      display: inline-block;
+      background-color: #1abc9c;
+      color: white;
+      padding: 12px 25px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 12px rgba(26, 188, 156, 0.3);
+      transition: background-color 0.3s ease;
+    }
+  
+    .add-btn:hover {
+      background-color: #16a085;
+    }
+  
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+  
+    thead {
+      background-color: #3498db;
+      color: white;
+    }
+  
+    th, td {
+      text-align: left;
+      padding: 16px 20px;
+    }
+  
+    tbody tr:nth-child(even) {
+      background-color: #f9fbfc;
+    }
+  
+    tbody tr:hover {
+      background-color: #ecf3fa;
+      transition: background-color 0.3s;
+    }
+  
+    td img {
+      max-width: 80px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+  
+    .actions a {
+      display: inline-block;
+      padding: 6px 14px;
+      margin: 0 4px;
+      font-size: 14px;
+      font-weight: 600;
+      color: white;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background 0.3s ease;
+    }
+  
+    .actions a.edit {
+      background-color: #2980b9;
+    }
+  
+    .actions a.edit:hover {
+      background-color: #21618c;
+    }
+  
+    .actions a.delete {
+      background-color: #e74c3c;
+    }
+  
+    .actions a.delete:hover {
+      background-color: #c0392b;
+    }
+  
+    @media (max-width: 768px) {
+      table, thead, tbody, th, td, tr {
+        display: block;
+      }
+  
+      thead {
+        display: none;
+      }
+  
+      tr {
+        margin-bottom: 15px;
+        background: white;
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      }
+  
+      td {
+        position: relative;
+        padding-left: 50%;
+        margin-bottom: 10px;
+      }
+  
+      td::before {
+        position: absolute;
+        left: 20px;
+        top: 16px;
+        font-weight: bold;
+        color: #666;
+        content: attr(data-label);
+      }
+    }
+  </style>
+  
+  <h1>Product Inventory</h1>
+  <a href="{{ url_for('add') }}" class="add-btn">+ Add New Product</a>
+  
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Price (₹)</th>
+        <th>Quantity</th>
+        <th>Image</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in products %}
+      <tr>
+        <td data-label="Name">{{ p.name }}</td>
+        <td data-label="Price">₹{{ "%.2f"|format(p.price) }}</td>
+        <td data-label="Quantity">{{ p.quantity }}</td>
+        <td data-label="Image">
+          {% if p.image %}
+            <img src="{{ url_for('static', filename='uploads/' ~ p.image) }}" alt="Product Image">
+          {% else %}
+            <span style="color:#aaa;">No Image</span>
+          {% endif %}
+        </td>
+        <td data-label="Actions" class="actions">
+          <a href="{{ url_for('edit', id=p.id) }}" class="edit">Edit</a>
+          <a href="{{ url_for('delete', id=p.id) }}" class="delete" onclick="return confirm('Are you sure?')">Delete</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  
