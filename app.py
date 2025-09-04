@@ -12,10 +12,11 @@ if not os.path.exists(app.config['UPLOAD_FOLDER']):
 
 def get_db():
     return mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="",
-        database="productinventory"
+        host=os.environ.get("DB_HOST"),
+        user=os.environ.get("DB_USER"),
+        password=os.environ.get("DB_PASSWORD"),
+        database=os.environ.get("DB_NAME"),
+        port=int(os.environ.get("DB_PORT", 3306))
     )
 
 @app.route('/')
@@ -45,6 +46,7 @@ def add():
             "INSERT INTO product (name, price, quantity, image) VALUES (%s, %s, %s, %s)",
             (name, price, quantity, filename)
         )
+
         db.commit()
         return redirect(url_for('index'))
 
@@ -89,4 +91,4 @@ def delete(id):
     return redirect(url_for('index'))
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))
